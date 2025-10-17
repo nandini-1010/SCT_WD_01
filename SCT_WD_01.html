@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillCraft Technology</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+      background: #1e1e2f;
+      color: #fff;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      background: rgba(30, 30, 47, 0.7);
+      transition: background 0.3s, padding 0.3s;
+      z-index: 1000;
+    }
+
+    nav.scrolled {
+      background: rgba(30, 30, 47, 0.95);
+      padding: 10px 50px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    }
+
+    nav .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #f39c12;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 18px;
+      transition: 0.3s;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: #f39c12;
+      color: #1e1e2f;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    #home {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(to right, #1e1e2f, #34495e);
+      padding: 0 20px;
+    }
+
+    #home h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+      color: #f39c12;
+    }
+
+    #home p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      color: #ddd;
+    }
+
+    #home .btn {
+      padding: 12px 30px;
+      font-size: 18px;
+      color: #fff;
+      background: #f39c12;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    #home .btn:hover {
+      background: #e67e22;
+      transform: scale(1.05);
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 80px 50px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-in-out;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #f39c12;
+      text-align: center;
+    }
+
+    /* About */
+    #about {
+      background: #2d2d44;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    #about .text {
+      flex: 1;
+      padding: 20px;
+    }
+
+    #about .image {
+      flex: 1;
+      padding: 20px;
+    }
+
+    #about img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    /* Services */
+    #services {
+      background: #16a085;
+      text-align: center;
+    }
+
+    .service-cards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      width: 280px;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-10px);
+    }
+
+    .card h3 {
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    /* Contact */
+    #contact {
+      background: #8e44ad;
+      text-align: center;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button.submit-btn {
+      padding: 12px;
+      font-size: 18px;
+      background: #f39c12;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button.submit-btn:hover {
+      background: #e67e22;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .socials {
+      margin: 10px 0;
+    }
+
+    .socials a {
+      margin: 0 10px;
+      color: #f39c12;
+      font-size: 22px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .socials a:hover {
+      color: #e67e22;
+    }
+
+    /* Scroll-to-top */
+    #scrollTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #f39c12;
+      color: #fff;
+      border: none;
+      padding: 12px 15px;
+      font-size: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      transition: background 0.3s;
+      z-index: 1000;
+    }
+
+    #scrollTop:hover {
+      background: #e67e22;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: rgba(30,30,47,0.95);
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        display: none;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      nav ul.show {
+        display: block;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      #about {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="logo">SkillCraft</div>
+    <div class="menu-toggle">&#9776;</div>
+    <ul id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home">
+    <h1>Welcome to SkillCraft Technology</h1>
+    <p>Empowering innovations with modern web solutions</p>
+    <button class="btn">Get Started</button>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="text">
+      <h2>About Us</h2>
+      <p>At SkillCraft Technology, we build modern, scalable, and innovative web solutions. Our goal is to craft interactive and responsive digital experiences for the future.</p>
+    </div>
+    <div class="image">
+      <img src="https://via.placeholder.com/500x300" alt="About Us">
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>Modern, responsive, and fast websites built using the latest technologies.</p>
+      </div>
+      <div class="card">
+        <h3>UI/UX Design</h3>
+        <p>Clean, user-friendly, and professional designs that engage your audience.</p>
+      </div>
+      <div class="card">
+        <h3>Consulting</h3>
+        <p>Guiding businesses to digital success with tailored strategies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="socials">
+      <a href="#">🌐</a>
+      <a href="#">🐦</a>
+      <a href="#">💼</a>
+    </div>
+    <p>© 2025 SkillCraft Technology. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button id="scrollTop">↑</button>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    const links = document.querySelectorAll('nav ul li a');
+    const scrollTopBtn = document.getElementById('scrollTop');
+    const sections = document.querySelectorAll("section");
+
+    // Change navbar style on scroll + Active link + ScrollTop
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+        scrollTopBtn.style.display = "block";
+      } else {
+        navbar.classList.remove('scrolled');
+        scrollTopBtn.style.display = "none";
+      }
+
+      // Highlight active link
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 80;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      links.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // Toggle mobile menu
+    menuToggle.addEventListener('click', () => {
+      menu.classList.toggle('show');
+    });
+
+    // Close menu on click
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('show');
+      });
+    });
+
+    // Scroll to top
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Fade-in animation for sections
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
